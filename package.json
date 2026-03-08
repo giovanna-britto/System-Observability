@@ -1,0 +1,38 @@
+{
+  "name": "datadog-observability-lab",
+  "version": "1.0.0",
+  "description": "Laboratorio de observabilidade com Datadog para API REST ficticia em Node.js/Express",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "simulate:traffic": "node scripts/traffic-simulator.js",
+    "simulate:traffic:quick": "node scripts/traffic-simulator.js --duration-seconds=60 --rps=2",
+    "lint": "echo \"No linter configured for this lab yet\""
+  },
+  "keywords": [
+    "datadog",
+    "observability",
+    "express",
+    "apm",
+    "logs",
+    "heroku"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "dd-trace": "^5.54.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "heroku": "^8.7.1",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
