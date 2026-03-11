@@ -1,0 +1,86 @@
+{
+  "title": "Observability Lab - APM & Traces Focused",
+  "description": "Dashboard para ambiente onde APM/Traces estao disponiveis e widgets de log/metricas podem variar por conta",
+  "layout_type": "ordered",
+  "is_read_only": false,
+  "template_variables": [
+    {
+      "name": "service",
+      "prefix": "service",
+      "default": "${service_name}"
+    },
+    {
+      "name": "env",
+      "prefix": "env",
+      "default": "${env_name}"
+    }
+  ],
+  "widgets": [
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Requests/s por recurso",
+        "requests": [
+          {
+            "q": "sum:trace.express.request.hits{service:$service,env:$env} by {resource_name}.as_rate()",
+            "display_type": "line"
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Erros/s por recurso",
+        "requests": [
+          {
+            "q": "sum:trace.express.request.errors{service:$service,env:$env} by {resource_name}.as_rate()",
+            "display_type": "line"
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Latencia p95 por recurso (s)",
+        "requests": [
+          {
+            "q": "p95:trace.express.request{service:$service,env:$env} by {resource_name}",
+            "display_type": "line"
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "type": "query_value",
+        "title": "Erro percentual (5m)",
+        "requests": [
+          {
+            "formulas": [
+              {
+                "formula": "100 * errors / hits"
+              }
+            ],
+            "queries": [
+              {
+                "name": "errors",
+                "data_source": "metrics",
+                "query": "sum:trace.express.request.errors{service:$service,env:$env}.rollup(sum,300)"
+              },
+              {
+                "name": "hits",
+                "data_source": "metrics",
+                "query": "sum:trace.express.request.hits{service:$service,env:$env}.rollup(sum,300)"
+              }
+            ],
+            "response_format": "scalar"
+          }
+        ],
+        "autoscale": true,
+        "precision": 2
+      }
+    }
+  ]
+}
