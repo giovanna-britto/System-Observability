@@ -243,6 +243,34 @@ Sugestao de tags/filtros:
 4. Simular dependencia externa (provider) com circuit breaker.
 5. Incluir feature flags para ativar/desativar rotas de erro em producao.
 
+## 13) Camada 3 (operacao e maturidade)
+
+Arquivos entregues para a camada 3:
+
+- Runbook de incidentes: `docs/runbook-incidente.md`
+- Plano de testes Synthetics: `docs/synthetics.md`
+- Troubleshooting de dashboard sem dados: `docs/dashboard-troubleshooting.md`
+- Baseline em Terraform: `observability/terraform/`
+
+Aplicar baseline Terraform:
+
+```bash
+cd observability/terraform
+export TF_VAR_datadog_api_key="<DATADOG_API_KEY>"
+export TF_VAR_datadog_app_key="<DATADOG_APP_KEY>"
+terraform init
+terraform plan
+terraform apply
+```
+
+## 14) Quando APM/Traces aparecem mas dashboard fica vazio
+
+1. Ajustar time range para `Last 1 hour` ou `Last 4 hours`.
+2. Conferir variaveis de template (`service`, `env`) no dashboard.
+3. Validar no Metrics Explorer se `trace.express.request.*` existe na sua conta.
+4. Se necessario, trocar queries para o namespace de metricas disponivel.
+5. Usar `docs/dashboard-troubleshooting.md` como checklist completo.
+
 ## Estrutura de pastas
 
 ```text
@@ -251,6 +279,19 @@ Sugestao de tags/filtros:
 ├── .gitignore
 ├── Procfile
 ├── README.md
+├── docs
+│   ├── dashboard-troubleshooting.md
+│   ├── runbook-incidente.md
+│   └── synthetics.md
+├── observability
+│   └── terraform
+│       ├── README.md
+│       ├── dashboards
+│       │   └── apm-traces-focused.json.tftpl
+│       ├── main.tf
+│       ├── outputs.tf
+│       ├── variables.tf
+│       └── versions.tf
 ├── package.json
 ├── scripts
 │   └── traffic-simulator.js
