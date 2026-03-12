@@ -22,6 +22,7 @@ export TF_VAR_datadog_app_key="<DATADOG_APP_KEY>"
 export TF_VAR_service_name="observability-lab-api"
 export TF_VAR_env="staging"
 export TF_VAR_base_url="https://pods-datadog-e1e94a0d816b.herokuapp.com"
+export TF_VAR_slack_handle="@slack-observability"
 
 terraform init
 terraform plan
